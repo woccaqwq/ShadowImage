@@ -3,7 +3,11 @@ using UnityEngine;
 
 public class PuzzlePiece : MonoBehaviour
 {
+    public PieceGroup group;
     public string pieceType;
+    [SerializeField, HideInInspector] PieceGroup.ShapeType baseShape;
+    [SerializeField, HideInInspector] MeshFilter geometry;
+
     public PuzzleSlot CurrentSlot { get; internal set; }
     public Vector3 SavedPosition { get; private set; }
     public Quaternion SavedRotation { get; private set; }
@@ -11,6 +15,52 @@ public class PuzzlePiece : MonoBehaviour
     public Vector3[] LocalVertices { get; private set; }
     Collider[] colliders;
     bool[] colliderStates;
+
+    public PieceGroup.ShapeType BaseShape => baseShape;
+
+    public string SpecificationIssue
+    {
+        get
+        {
+            if (!group || group.Shape == PieceGroup.ShapeType.Legacy) return null;
+            if (baseShape != group.Shape)
+                return $"'{group.name}' specifies {group.Shape}. Choose the {group.Shape} base prefab (current: {baseShape}).";
+            if (!geometry || geometry.transform.parent != transform || !geometry.sharedMesh)
+                return "The base prefab needs a Geometry child with a source mesh.";
+            if (!group.TryGetDimensions(out _)) return "Specification dimensions must be positive and finite.";
+            return null;
+        }
+    }
+
+    void Awake()
+    {
+        var issue = SpecificationIssue;
+        if (issue != null) Debug.LogError(issue, this);
+        RefreshGeometry();
+    }
+
+    /// <summary>Updates the child geometry after a specification is assigned or changed.</summary>
+    public void RefreshGeometry()
+    {
+        if (baseShape == PieceGroup.ShapeType.Legacy || !geometry ||
+            geometry.transform.parent != transform || !geometry.sharedMesh) return;
+
+        var bounds = geometry.sharedMesh.bounds;
+        var size = bounds.size;
+        var scale = Vector3.one;
+        if (group && group.Shape == baseShape && group.TryGetDimensions(out var dimensions))
+        {
+            if (size.x <= 0f || size.y <= 0f || size.z <= 0f) return;
+            scale = new Vector3(dimensions.x / size.x, dimensions.y / size.y, dimensions.z / size.z);
+        }
+
+        // Derive size and pivot from the source mesh. Interaction owns the root transform.
+        var child = geometry.transform;
+        var offset = -Vector3.Scale(bounds.center, scale);
+        if (!child.localScale.Equals(scale)) child.localScale = scale;
+        if (!child.localPosition.Equals(offset)) child.localPosition = offset;
+    }
+
     public void Capture()
     {
         SavedPosition=transform.position; SavedRotation=transform.rotation; OriginalScale=transform.localScale;

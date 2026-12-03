@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1abd83b1b7d936b4db3312152d744485, type: 3}
+  m_Name: L0_Shadow_B
+  m_EditorClassIdentifier: 
+  id: L0_Shadow_B
+  title: "\u77EE\u67DC\u91CC\u7684\u65CB\u5F8B"
+  positiveHint: "\u77EE\u67DC\u91CC\u7559\u51FA\u4E86\u4E00\u683C\uFF0C\u50CF\u662F\u5728\u7B49\u4E00\u6BB5\u719F\u6089\u7684\u65CB\u5F8B\u2026\u2026"
+  negativeHint: "\u6446\u949F\u590D\u539F\u540E\u51FA\u73B0\u7684\u4E00\u5757\u65B9\u4F53\u548C\u4E09\u679A\u5706\u9525\u90FD\u7528\u5F97\u4E0A\u3002\u4E09\u679A\u5706\u9525\u53EF\u4EE5\u4E92\u6362\uFF0C\u4E24\u679A\u5C16\u7AEF\u671D\u4E0B\u5206\u653E\u65B9\u4F53\u4E24\u4FA7\uFF0C\u53E6\u4E00\u679A\u6A2A\u653E\u5728\u4E0A\u65B9\uFF0C\u5C16\u7AEF\u671D\u5DE6\u3002"
+  lockedHint: "\u5148\u4FEE\u590D\u4E66\u684C\u4E0A\u505C\u5728\u4E09\u70B9\u4E00\u523B\u7684\u6446\u949F\u3002"
+  prerequisites:
+  - L0_Shadow_A
+  requiredLights:
+  - L0_Light_02
+  unlitHint: "\u77EE\u67DC\u8FD9\u8FB9\u592A\u6697\u4E86\uFF0C\u8BD5\u7740\u5148\u6253\u5F00\u77EE\u67DC\u53F3\u8FB9\u5899\u4E0A\u7684\u540A\u706F\u5F00\u5173\u5427\u3002"
+  unlockItems: []
+  lightEuler: {x: 0, y: 0, z: 0}
+  lightColor: {r: 1, g: 1, b: 1, a: 1}
+  lightIntensity: 1
+  rotationStep: 90
+  targetSilhouette: {fileID: 2800000, guid: 734c3ffd7b028e243bc3b843665b7759, type: 2}
+  completedImage: {fileID: 2800000, guid: 1de7a9995bf7fa842bf0a4c6a886eb38, type: 2}
+  memory: "\u539F\u6765\u6211\u60F3\u5FF5\u7684\u5E76\u975E\u90A3\u4E00\u523B\uFF0C\u800C\u662F\u540E\u6765\u4E5F\u8FD8\u53EF\u4EE5\u54CD\u8D77\u7684\u65CB\u5F8B\u3002"

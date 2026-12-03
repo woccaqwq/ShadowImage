@@ -1,0 +1,3 @@
+PASS: scene local references, four model/slot poses, four group assignments, four gold hints, 0.1m tolerance, placement volume, 1m mesh with 0.5 instance scale, unchanged light parameters.
+C# compilation: passed.
+Unity batch runtime checks: not executed successfully (no startup log).

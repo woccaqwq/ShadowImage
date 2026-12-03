@@ -3,9 +3,11 @@ using UnityEngine;
 public class InteractionHUD : MonoBehaviour
 {
     public PuzzleInteraction interaction;
+    public PuzzleLevel level;
     void OnGUI()
     {
         if(!interaction || !interaction.isActiveAndEnabled) return;
+        if(level) GUI.Box(new Rect(12,76,300,32),level.IsComplete?"Level complete!":"Placed: "+level.SolvedCount+" / "+(level.requiredSlots==null?0:level.requiredSlots.Length));
         var p=interaction.Pointer; var old=GUI.color;
         GUI.color=interaction.IsManipulating?Color.yellow:interaction.Selected?Color.green:Color.white;
         GUI.Label(new Rect(p.x-6,Screen.height-p.y-10,24,24),"+"); GUI.color=old;

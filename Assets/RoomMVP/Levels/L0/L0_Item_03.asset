@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6df6da1f12ada4478b2584ed2a91bd8, type: 3}
+  m_Name: L0_Item_03
+  m_EditorClassIdentifier: 
+  id: L0_Item_03
+  title: "\u767D\u8272\u65B9\u4F53 \xB7 03"
+  group: {fileID: 11400000, guid: f68ce1d509809ec4ca7df986e30d4d55, type: 2}
+  prefab: {fileID: 7498833555713524841, guid: c6698fda19a3b264ca5919c3d42085c7, type: 3}
+  scale: 1.2
+  description: "\u6446\u949F\u590D\u539F\u540E\uFF0C\u540E\u5899\u6401\u677F\u4E0A\u663E\u51FA\u4E00\u5757\u65B9\u4F53\u3002\u6D45\u6D45\u7684\u5212\u75D5\u8BA9\u6797\u5C7F\u60F3\u8D77\u516B\u97F3\u76D2\u65B9\u6B63\u7684\u5E95\u5EA7\u3002"
+  initiallyUnlocked: 0

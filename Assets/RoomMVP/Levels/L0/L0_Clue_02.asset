@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80f7e4bb06b92d940b67270dbf4e601b, type: 3}
+  m_Name: L0_Clue_02
+  m_EditorClassIdentifier: 
+  id: L0_Clue_02
+  title: "\u4E66\u67B6\u5939\u7F1D\u7684\u65E7\u7EB8\u6761"
+  body: "\u201C\u5C0F\u65F6\u5019\u6211\u603B\u628A\u5706\u9525\u85CF\u5728\u4E66\u548C\u4E66\u4E4B\u95F4\u3002\u6446\u949F\u4E00\u54CD\uFF0C\u6211\u5C31\u628A\u4E09\u679A\u4E00\u6837\u5927\u7684\u5706\u9525\u627E\u51FA\u6765\uFF0C\u548C\u65B9\u4F53\u6446\u5728\u4E00\u8D77\u3002\u201D"
+  relatedHint: "\u6446\u949F\u590D\u539F\u540E\uFF0C\u5230\u540E\u5899\u6401\u677F\u3001\u77EE\u67DC\u53F3\u4FA7\u3001\u5DE6\u4FA7\u4E66\u67B6\u4E0A\u5C42\u548C\u540E\u684C\u5BFB\u627E\u4E00\u5757\u65B9\u4F53\u4E0E\u4E09\u679A\u5706\u9525\u3002"

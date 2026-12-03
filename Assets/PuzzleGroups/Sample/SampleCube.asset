@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3903ac887f3f4b1a8db23ab303a318bc, type: 3}
+  m_Name: SampleCube
+  m_EditorClassIdentifier: 
+  displayName: "\u5C0F\u6B63\u65B9\u4F53"
+  description: 
+  symmetryType: 0
+  localSymmetryAxis: {x: 0, y: 1, z: 0}
+  equivalentEulerAngles: []
+  shape: 3
+  diameter: 1
+  height: 1
+  sideLength: 0.5
+  width: 1
+  depth: 1

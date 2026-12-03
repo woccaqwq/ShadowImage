@@ -57,8 +57,8 @@ public static class ConceptRoomBuilder
         const int n=48; var vertices=new Vector3[n*6];var indices=new int[n*6];
         for(int i=0;i<n;i++){
             float a=2*Mathf.PI*i/n,b=2*Mathf.PI*(i+1)/n;
-            var p=new Vector3(Mathf.Cos(a)*.43f,-.5f,Mathf.Sin(a)*.43f);
-            var q=new Vector3(Mathf.Cos(b)*.43f,-.5f,Mathf.Sin(b)*.43f);
+            var p=new Vector3(Mathf.Cos(a)*.5f,-.5f,Mathf.Sin(a)*.5f);
+            var q=new Vector3(Mathf.Cos(b)*.5f,-.5f,Mathf.Sin(b)*.5f);
             int k=i*6;vertices[k]=new Vector3(0,.5f,0);vertices[k+1]=q;vertices[k+2]=p;
             vertices[k+3]=new Vector3(0,-.5f,0);vertices[k+4]=p;vertices[k+5]=q;
             for(int j=0;j<6;j++)indices[k+j]=k+j;
@@ -153,6 +153,7 @@ public static class ConceptRoomBuilder
         presentation.view=cam; presentation.arm=rightArm.transform; interaction.presentation=presentation;
         interaction.gameObject.AddComponent<InteractionHUD>().interaction=interaction;
         player.look=player.GetComponent<PlayerLook>();
+        FinalPuzzleSetup.Apply(interaction);
         EditorSceneManager.SaveScene(scene);AssetDatabase.SaveAssets();
         var rt=new RenderTexture(1280,720,24);cam.targetTexture=rt;cam.Render();RenderTexture.active=rt;
         var img=new Texture2D(1280,720,TextureFormat.RGB24,false);img.ReadPixels(new Rect(0,0,1280,720),0,0);img.Apply();

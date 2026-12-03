@@ -5,10 +5,11 @@ public class PuzzlePlacementRules : MonoBehaviour
     public Transform operationPlane;
     public Light puzzleLight;
     public Vector2 frameHalfSize=new Vector2(2,1.25f);
-    public float positionTolerance=.2f, angleTolerance=15;
+    public Vector3 placementAreaSize=new Vector3(5,3,1.5f);
+    public float positionTolerance=.1f, angleTolerance=15;
     public PuzzleSlot[] slots;
     public enum Placement { Outside, Free, Snap }
-    public bool Ready => operationPlane && puzzleLight;
+    public bool Ready => operationPlane;
     public bool PlanePoint(Ray ray,float reach,out Vector3 point)
     {
         point=default;
@@ -19,31 +20,32 @@ public class PuzzlePlacementRules : MonoBehaviour
     public Placement Evaluate(PuzzlePiece piece,Vector3 position,Quaternion rotation,out PuzzleSlot candidate)
     {
         candidate=null;
-        if(!WithinProjection(piece,position,rotation)) return Placement.Outside;
+        if(!WithinPlacementArea(piece,position,rotation)) return Placement.Outside;
         float best=float.PositiveInfinity;
         if(slots!=null) foreach(var slot in slots)
         {
-            if(!slot || !slot.Accepts(piece)||!slot.Available(piece)) continue;
+            if(!slot || !slot.isActiveAndEnabled || !slot.Accepts(piece)||!slot.Available(piece)) continue;
+            if(!WithinPlacementArea(piece,slot.transform.position,slot.SnapRotation(rotation))) continue;
             float distance=Vector3.ProjectOnPlane(position-slot.transform.position,operationPlane.forward).magnitude;
-            if(distance<=positionTolerance && Quaternion.Angle(rotation,slot.transform.rotation)<=angleTolerance && distance<best)
+            if(distance<=positionTolerance && slot.RotationError(rotation)<=angleTolerance && distance<best)
             { best=distance; candidate=slot; }
         }
         return candidate?Placement.Snap:Placement.Free;
     }
-    public bool WithinProjection(PuzzlePiece piece,Vector3 position,Quaternion rotation)
+    public bool WithinPlacementArea(PuzzlePiece piece,Vector3 position,Quaternion rotation)
     {
-        if(!Ready || piece.LocalVertices==null || piece.LocalVertices.Length==0) return false;
-        var matrix=piece.DestinationMatrix(position,rotation);
-        Vector3 origin=puzzleLight.transform.position,normal=operationPlane.forward;
-        float numerator=Vector3.Dot(operationPlane.position-origin,normal);
-        foreach(var vertex in piece.LocalVertices)
-        {
-            Vector3 ray=matrix.MultiplyPoint3x4(vertex)-origin;
-            float denominator=Vector3.Dot(ray,normal);
-            if(Mathf.Abs(denominator)<.00001f || numerator/denominator<=0) return false;
-            Vector3 projected=origin+ray*(numerator/denominator)-operationPlane.position;
-            if(Mathf.Abs(Vector3.Dot(projected,operationPlane.right))>frameHalfSize.x+.0001f || Mathf.Abs(Vector3.Dot(projected,operationPlane.up))>frameHalfSize.y+.0001f) return false;
+        if(!Ready || !piece || piece.LocalVertices==null || piece.LocalVertices.Length==0) return false;
+        if(placementAreaSize.x<=0 || placementAreaSize.y<=0 || placementAreaSize.z<=0)return false;
+        var matrix=piece.DestinationMatrix(position,rotation);var half=placementAreaSize*.5f;
+        foreach(var vertex in piece.LocalVertices){
+            var offset=matrix.MultiplyPoint3x4(vertex)-operationPlane.position;
+            if(Mathf.Abs(Vector3.Dot(offset,operationPlane.right))>half.x+.0001f || Mathf.Abs(Vector3.Dot(offset,operationPlane.up))>half.y+.0001f || Mathf.Abs(Vector3.Dot(offset,operationPlane.forward))>half.z+.0001f)return false;
         }
         return true;
+    }
+    void OnDrawGizmosSelected(){
+        if(!operationPlane)return;var old=Gizmos.matrix;
+        Gizmos.matrix=Matrix4x4.TRS(operationPlane.position,operationPlane.rotation,Vector3.one);
+        Gizmos.color=Color.cyan;Gizmos.DrawWireCube(Vector3.zero,placementAreaSize);Gizmos.matrix=old;
     }
 }

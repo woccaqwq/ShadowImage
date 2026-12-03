@@ -46,13 +46,13 @@ public class PuzzleInteraction : MonoBehaviour
             if(Input.GetMouseButtonDown(0)) BeginPlace(held.SavedPosition,held.SavedRotation,true); return;
         }
         var result=rules.Evaluate(held,point,presentation.PlacementRotation,out var slot);
-        Message=result==PuzzlePlacementRules.Placement.Outside?"Outside frame - click to return":slot?"Click to put into slot":"Click to put at crosshair";
+        Message=result==PuzzlePlacementRules.Placement.Outside?"Outside placement area - click to return":slot?"Click to put into slot":"Click to put at crosshair";
         if(!Input.GetMouseButtonDown(0)) return;
         if(result==PuzzlePlacementRules.Placement.Outside) BeginPlace(held.SavedPosition,held.SavedRotation,true);
         else {
             if(slot && !slot.Reserve(held)) return;
             reservedSlot=slot;
-            BeginPlace(slot?slot.transform.position:point,slot?slot.transform.rotation:presentation.PlacementRotation,false);
+            BeginPlace(slot?slot.transform.position:point,slot?slot.SnapRotation(presentation.PlacementRotation):presentation.PlacementRotation,false);
         }
     }
     void Rotate(Vector3 axis,float degrees) { desiredRotation=Quaternion.AngleAxis(degrees,axis)*desiredRotation; }

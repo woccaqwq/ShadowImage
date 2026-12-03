@@ -8,6 +8,16 @@ public class FirstPersonPlayer : MonoBehaviour
     public PuzzleInteraction interaction;
     public float moveSpeed=2.5f, eyeHeight=1.65f, gravity=20f;
     public bool AcceptInput { get; private set; }
+    public bool ExternalInputBlocked
+    {
+        get => look && look.ExternalInputBlocked;
+        set
+        {
+            if (!look) look = GetComponent<PlayerLook>();
+            if (look) look.ExternalInputBlocked = value;
+            if (value) AcceptInput = false;
+        }
+    }
     CharacterController body;
     float verticalSpeed;
     public PlayerLook look;
@@ -26,10 +36,12 @@ public class FirstPersonPlayer : MonoBehaviour
         view.nearClipPlane=.05f; view.fieldOfView=60;
         if(interaction) { interaction.view=view; interaction.player=this; }
     }
+    public void ResetVerticalSpeed() => verticalSpeed = 0;
     void Start() { look.Capture(); }
     void Update()
     {
         AcceptInput=false;
+        if (ExternalInputBlocked) return;
         bool holding=interaction && interaction.IsManipulating;
         if(!look.PrepareInput(holding)) return;
         AcceptInput=true;

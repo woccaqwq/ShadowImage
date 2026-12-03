@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1abd83b1b7d936b4db3312152d744485, type: 3}
+  m_Name: L0_Shadow_A
+  m_EditorClassIdentifier: 
+  id: L0_Shadow_A
+  title: "\u4E66\u684C\u7684\u4E00\u89D2"
+  positiveHint: "\u684C\u9762\u7A7A\u4E86\u4E00\u89D2\uFF0C\u4EFF\u4F5B\u7F3A\u5C11\u67D0\u79CD\u89C4\u5F8B\u7684\u8282\u62CD\u2026\u2026"
+  negativeHint: "\u505C\u6446\u7684\u949F\u7559\u4E0B\u4E86\u4E00\u4E2A\u65B9\u6B63\u7684\u5E95\u5EA7\u548C\u4E00\u679A\u5411\u4E0A\u7684\u5C16\u5C16\u6307\u9488\u3002"
+  lockedHint: 
+  prerequisites: []
+  requiredLights: []
+  unlitHint: 
+  unlockItems:
+  - L0_Item_03
+  - L0_Item_04
+  - L0_Item_05
+  - L0_Item_06
+  lightEuler: {x: 5, y: -7, z: 0}
+  lightColor: {r: 1, g: 1, b: 1, a: 1}
+  lightIntensity: 1
+  rotationStep: 90
+  targetSilhouette: {fileID: 2800000, guid: c200257e1e9fbab43a7aebef2a505794, type: 2}
+  completedImage: {fileID: 2800000, guid: f93a3bf94a804864fa998b66a59e9d45, type: 2}
+  memory: "\u4E09\u70B9\u4E00\u523B\u7684\u6EF4\u7B54\u58F0\u505C\u4E0B\u540E\uFF0C\u6211\u4EE5\u4E3A\u628A\u4E00\u5207\u90FD\u9501\u8D77\u6765\u5C31\u4E0D\u4F1A\u75DB\u4E86\u3002"

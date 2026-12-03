@@ -1,0 +1,1 @@
+PASS: 72 checks; groups, symmetry, 6 cone permutations, boundaries, snapping and shader.

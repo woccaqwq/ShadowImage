@@ -1,5 +1,9 @@
 # 脚本结构与调参位置
 
+新建关卡时，在 Unity 的 Project 面板复制 `Assets/Scenes/LevelTemplate.unity`，重命名并打开副本搭建。模板保留房间、画框、玩家、光源、操作平面和交互系统。原始 `SampleScene.unity` 保留，`SampleScene_Parametric.unity` 可作为已配置的参考关。
+
+在副本中拖入 `Assets/Prefabs/PuzzlePieces/` 下的部件，给 `PuzzlePiece.group` 和对应槽位的 `PuzzleSlot.allowedGroup` 指定同一份规格。槽位的 Transform 表示目标姿态。在场景对象 `PuzzleInteraction` 上，把可吸附槽位加入 `PuzzlePlacementRules.slots`，通关必需槽位加入 `PuzzleLevel.requiredSlots`。如需在编辑态展示答案、运行时打散部件，再在 `PuzzleLevel.startingPoses` 中填写各部件的开局本地姿态。
+
 ## 运行时组件
 
 | 文件 | 职责 | 常改参数 / 挂载位置 |
@@ -21,7 +25,7 @@
 - 单件占用：预览不占位；确认放置后 Reserve；动画结束后 Commit；取回 Release。
 - 取消/组件禁用时停止动画、撤销预留，恢复抓取前姿态、尺寸、碰撞与原槽位。
 - 悬浮缩放只影响表现。规则通过缓存的原尺寸顶点和目标矩阵计算，不移动真实物体。
-- `allowedType` 为空时只接受 `allowedPiece`；填写类型时接受同类型的 PuzzlePiece。
+- 旧场景在未指定 `allowedGroup` 时按 `allowedType` 或 `allowedPiece` 匹配。
 - 当前关卡仍使用原始摆放姿态作为参考解；正式关卡可移动 Slot_*，与部件初始姿态独立设置。
 - 场景已配置显式引用，运行时不再按 Puzzle_Cube 等名称查找部件。新增部件时挂 PuzzlePiece，添加 PuzzleSlot，并加入规则组件的 slots。
 - 新增几何体应保持模型网格可读；当前投影判定不支持变形蒙皮模型。
@@ -37,3 +41,16 @@
 
 本次已执行全部脚本编译、场景本地引用/GUID/父子关系检查；上述 Play 模式检查尚待执行。
 
+
+## SampleScene rebuilt level (2026-11-19)
+
+- Edit mode shows the solution; PuzzleLevel.startingPoses moves pieces to the staging positions on Awake, without changing scale.
+- Puzzle_Cube: (0,2,0), rotation (0,0,0). Cone_1: (-0.1,2.5,0), rotation (0,0,90). Cone_2: (-0.25,2,0), rotation (0,0,180). Cone_3: (0.25,2,0), rotation (0,0,180). All scales are (0.5,0.5,0.5).
+- Cone mesh diameter and height are both 1 metre. Instances are diameter 0.5m and height 0.5m. Cube side is 0.5m.
+- Slots match those target poses. Moving a model later does not automatically change its slot; update the slot explicitly to preserve the intended solution.
+- Groups: SmallCone (directed local Y axis symmetry), SmallCube (24 cube rotations). Identical cones are interchangeable.
+- Placement volume: 5 x 3 x 1.5m around OperationPlane; full geometry must fit. Frame opening: 1.8 x 1.5m. Snap distance <=0.1m, angle <=15 degrees after symmetry.
+- Completion: four distinct committed occupants, positions within 0.005m and equivalent rotations within 0.1 degrees after snapping, no active manipulation, stable for 0.3 seconds. Event fires once.
+- Gold position hints: 0.16m base diameter, 2-second cycle, 45%-100% brightness and 85%-115% size; hidden when occupied. No colliders, shadows or lights.
+- Tools/Build Concept Room now applies FinalPuzzleSetup to rebuild this configuration. This command rebuilds the whole scene; use normal Inspector editing for later manual adjustments.
+- Backups and validation output: Artifacts/Rebuild_20261119. PuzzleRebuildChecks.Run performs an in-memory, unsaved scene validation in batch mode.
